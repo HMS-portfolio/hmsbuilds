@@ -466,6 +466,21 @@
             <span class="card-tag">Craft &nbsp;·&nbsp; You're looking at it</span>
           </div>
         </button>
+
+        <!-- 06 · The print bench -->
+        <button class="work-card" type="button" data-open="dossier-cad" aria-haspopup="dialog" aria-label="Open case file: The Print Bench">
+          <div class="card-media card-media--cad">
+            <span class="card-index">06</span>
+            <span class="najmeh-mark js-najmeh" aria-hidden="true"></span>
+            <img src="assets/cad/plate-v2-exploded.webp" alt="Exploded CAD render of a sport plate: frame, characters and emblem lifted off the base" loading="lazy" />
+            <span class="card-open-cue">Open case file</span>
+          </div>
+          <div class="card-body">
+            <h3>The Print Bench</h3>
+            <p>Parts I design to be printed: parametric, checked before anything is made, built to click together.</p>
+            <span class="card-tag">CAD &nbsp;·&nbsp; 3D printing</span>
+          </div>
+        </button>
       </div>
     </section>
 
@@ -696,6 +711,58 @@
             <li><span>Stack</span> HTML, CSS, JavaScript. Nothing else</li>
             <li><span>Tatreez</span> Drawn in canvas at runtime, not pictured</li>
             <li><span>Why</span> Performance is a feature</li>
+          </ul>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- 06 · The print bench -->
+    <dialog class="dossier" id="dossier-cad" aria-labelledby="cad-title">
+      <div class="dossier-shell">
+        <button class="dossier-close" type="button" data-close aria-label="Close case file">&times;</button>
+
+        <div class="dossier-media">
+          <div class="deck deck--cad" data-deck aria-roledescription="image gallery">
+            <div class="deck-stack" data-deck-stack>
+              <figure class="deck-card"><video data-deck-video muted loop playsinline preload="none" poster="assets/cad/cad-reel-poster.jpg"><source src="assets/cad/cad-reel.mp4" type="video/mp4" /></video></figure>
+              <!-- ordered as the work grew: the plate, its first version, then the same method on other parts -->
+              <figure class="deck-card"><img src="assets/cad/plate-v2-hero.webp" alt="Sport plate, second version: white base, dark snap-on frame, raised characters and emblem" loading="lazy" /></figure>
+              <figure class="deck-card"><img src="assets/cad/plate-v2-exploded.webp" alt="The same plate exploded: frame, six characters and the emblem lifted off the base" loading="lazy" /></figure>
+              <figure class="deck-card"><img src="assets/cad/plate-v2-detail.webp" alt="Close view of the raised characters seated in their pockets" loading="lazy" /></figure>
+              <figure class="deck-card"><img src="assets/cad/plate-v1-hero.webp" alt="The first version of the plate: a flat base with a blue centre panel and inlaid characters" loading="lazy" /></figure>
+              <figure class="deck-card"><img src="assets/cad/reducer-hero.webp" alt="Planetary gear reducer mounted on a stepper motor, gears visible through the cover" loading="lazy" /></figure>
+              <figure class="deck-card"><img src="assets/cad/reducer-exploded.webp" alt="The reducer exploded along its axis: flange, ring gear housing, sun, planets, carrier and cover" loading="lazy" /></figure>
+              <figure class="deck-card"><img src="assets/cad/enclosure-hero.webp" alt="Snap-fit sensor enclosure with a star-pattern vent grille and wall-mount ears" loading="lazy" /></figure>
+              <figure class="deck-card"><img src="assets/cad/enclosure-exploded.webp" alt="The enclosure opened: lid lifted, board on its rails in the base" loading="lazy" /></figure>
+              <figure class="deck-card"><img src="assets/cad/caddy-hero.webp" alt="Desk caddy: an eight-sided cup pierced with eight-point stars, standing in a tray" loading="lazy" /></figure>
+              <figure class="deck-card"><img src="assets/cad/caddy-detail.webp" alt="Close view of the pierced star lattice in the cup wall" loading="lazy" /></figure>
+            </div>
+            <div class="deck-ui">
+              <button class="deck-nav" type="button" data-deck-prev aria-label="Previous">&#8249;</button>
+              <span class="deck-count" data-deck-count>1 / 11</span>
+              <button class="deck-nav" type="button" data-deck-next aria-label="Next">&#8250;</button>
+            </div>
+            <p class="deck-hint">drag, swipe, or use arrow keys</p>
+          </div>
+        </div>
+
+        <div class="dossier-read">
+          <p class="dossier-idx">Case File 06</p>
+          <h3 class="dossier-title" id="cad-title">The Print Bench</h3>
+          <p class="dossier-lede">Physical parts, designed the way I build software. Every size is a parameter, every fit is checked before a gram of filament is spent, and every guess is written down as a guess.</p>
+
+          <p class="dossier-body">It started with a plate. The first version was two flat pieces. The second is sixteen bodies: a base, a frame that snaps on, and six characters that each click into their own pocket on thin sprung leaves, with a small key to release them. No glue anywhere something has to come out again. It is sized to the bed of my printer, and the bend and flex tests live in the file beside the geometry.</p>
+
+          <p class="dossier-body">The same method carries past a nameplate. A five to one planetary reducer that bolts to a stepper motor, with the sun, three planets and ring drawn to mesh. A sensor enclosure whose lid snaps shut on arms sized for the strain the plastic can take. A desk caddy pierced with the eight point star that runs through this site, ninety six of them, cut to print upright with no supports.</p>
+
+          <p class="dossier-body">I model with an AI CAD partner, and I stay the engineer. I set the requirement, argue with the fit, and make the model prove itself before I trust it. A part on a screen is a claim. The printer is where it gets tested.</p>
+
+          <ul class="dossier-facts">
+            <li><span>Work</span> Parametric CAD, assemblies, design for printing</li>
+            <li><span>Printer</span> Creality CR-10S · 300 × 300 × 400 mm</li>
+            <li><span>Plate</span> 16 bodies · 300 × 80 mm · snap fit</li>
+            <li><span>Reducer</span> 5:1 planetary · 12 bodies · NEMA 17</li>
+            <li><span>Rule</span> Check the fit before the print</li>
           </ul>
         </div>
       </div>

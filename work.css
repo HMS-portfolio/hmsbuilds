@@ -525,6 +525,8 @@
    MISTI photos are mostly portrait (phone shots); Paperly is landscape UI. */
 .deck--misti .deck-stack { aspect-ratio: 3 / 4; width: min(100%, 400px); }
 .deck--paperly .deck-stack { aspect-ratio: 16 / 10; width: min(100%, 520px); }
+/* CAD renders and the reel are all 3:2 studio frames */
+.deck--cad .deck-stack { aspect-ratio: 3 / 2; width: min(100%, 540px); }
 
 /* per-depth stacking, driven by --i from JS */
 .deck-card {
