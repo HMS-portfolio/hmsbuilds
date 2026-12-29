@@ -182,29 +182,46 @@
       card.style.opacity = "";
     }
 
+    /* Decode the pictures about to come into view, so a card never waits on
+       its image at the moment it is revealed. */
+    function warmUpcoming() {
+      order.slice(0, MAX_DEPTH + 3).forEach((cardIdx) => {
+        const img = cards[cardIdx].querySelector("img");
+        if (!img || img.dataset.warm) return;
+        img.dataset.warm = "1";
+        img.loading = "eager";
+        if (img.decode) img.decode().catch(() => {});
+      });
+    }
+
+    /* The card that leaves and the card that takes its place move together.
+       Waiting for one to finish before the other starts left the old picture
+       hanging over a dimmed new one for most of a second. */
     function next() {
       if (animating) return;
       animating = true;
       const front = cards[order[0]];
+      order.push(order.shift());
       if (prefersReduced) {
-        order.push(order.shift());
         render();
         animating = false;
         return;
       }
+      front.style.zIndex = "30";
       front.style.transition = `transform ${FLY_MS}ms var(--ease-pen), opacity ${FLY_MS}ms ease`;
       front.style.transform = "translateX(-135%) rotate(-14deg)";
       front.style.opacity = "0";
+      render();
+      warmUpcoming();
       window.setTimeout(() => {
-        order.push(order.shift());
+        // drop to the back of the pile unseen: no transition on the way there
         front.style.transition = "none";
-        clearInline(front);
-        render();
-        // re-enable transitions next frame so the settle animates
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-          front.style.transition = "";
-          animating = false;
-        }));
+        front.style.transform = "";
+        front.style.opacity = "";
+        front.style.zIndex = "";
+        void front.offsetWidth;
+        front.style.transition = "";
+        animating = false;
       }, FLY_MS);
     }
 
@@ -292,6 +309,7 @@
     }
 
     render();
+    warmUpcoming();
   }
 
   /* ============================================================
