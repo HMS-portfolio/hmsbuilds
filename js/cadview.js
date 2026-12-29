@@ -23,6 +23,7 @@
   const FIELD_OF_VIEW = (30 * Math.PI) / 180;
   const FRAME_MARGIN = 1.12;
   const DRAG_SPEED = 0.008;
+  const DRAG_START = 4;              // pixels a press must travel to count as a drag
   const KEY_STEP = 0.12;
   const IDLE_SPIN = 0.12;            // radians a second, until the first drag
   const MIN_ELEVATION = -0.2;
@@ -420,24 +421,39 @@
     syncPlayButton();
   }
 
-  let dragFrom = null;
+  /* A press only becomes a drag once it has moved. The pointer is never
+     captured: a late release (trackpad drag gestures hold on for a moment)
+     would otherwise swallow the next click on a button or the slider. The
+     drag ends the instant the pointer is up or off the canvas. */
+  let press = null;
+
+  function endDrag() {
+    press = null;
+    canvas.classList.remove("is-dragging");
+  }
 
   canvas.addEventListener("pointerdown", (event) => {
-    dragFrom = { x: event.clientX, y: event.clientY, azimuth: state.azimuth, elevation: state.elevation };
-    state.touched = true;
-    canvas.setPointerCapture(event.pointerId);
+    if (event.button !== 0) return;
+    press = { x: event.clientX, y: event.clientY, azimuth: state.azimuth, elevation: state.elevation, moved: false };
   });
 
   canvas.addEventListener("pointermove", (event) => {
-    if (!dragFrom) return;
-    const tilt = dragFrom.elevation + (event.clientY - dragFrom.y) * DRAG_SPEED;
-    state.azimuth = dragFrom.azimuth - (event.clientX - dragFrom.x) * DRAG_SPEED;
-    state.elevation = Math.max(MIN_ELEVATION, Math.min(MAX_ELEVATION, tilt));
+    if (!press) return;
+    if (event.pointerType === "mouse" && event.buttons === 0) { endDrag(); return; }
+    const dx = event.clientX - press.x;
+    const dy = event.clientY - press.y;
+    if (!press.moved && Math.hypot(dx, dy) < DRAG_START) return;
+    press.moved = true;
+    state.touched = true;
+    canvas.classList.add("is-dragging");
+    state.azimuth = press.azimuth - dx * DRAG_SPEED;
+    state.elevation = Math.max(MIN_ELEVATION, Math.min(MAX_ELEVATION, press.elevation + dy * DRAG_SPEED));
   });
 
-  ["pointerup", "pointercancel"].forEach((type) => {
-    canvas.addEventListener(type, () => { dragFrom = null; });
+  ["pointerup", "pointercancel", "pointerleave"].forEach((type) => {
+    canvas.addEventListener(type, endDrag);
   });
+  window.addEventListener("blur", endDrag);
 
   /* The case file's deck also listens for arrow keys. While the canvas has
      focus they turn the model, and go no further. */
