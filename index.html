@@ -433,7 +433,7 @@
           <div class="card-media card-media--cad">
             <span class="card-index">06</span>
             <span class="najmeh-mark js-najmeh" aria-hidden="true"></span>
-            <img src="assets/cad/plate-v2-exploded.webp" alt="Exploded CAD render of a sport plate: frame, characters and emblem lifted off the base" loading="lazy" />
+            <img src="assets/cad/plate-v2-exploded.webp?v=2" alt="Exploded CAD render of a sport plate: frame, characters and emblem lifted off the base" loading="lazy" />
             <span class="card-open-cue">Open case file</span>
           </div>
           <div class="card-body">
@@ -683,14 +683,40 @@
         <button class="dossier-close" type="button" data-close aria-label="Close case file">&times;</button>
 
         <div class="dossier-media">
+          <div class="bench-modes" role="group" aria-label="View">
+            <button type="button" data-bench-mode="deck" aria-pressed="true">Renders</button>
+            <button type="button" data-bench-mode="live" aria-pressed="false">Live</button>
+          </div>
+
+          <!-- mechanisms that run: drawn by js/cadview.js from the CAD export -->
+          <div class="cadview" data-cadview hidden>
+            <canvas tabindex="0" aria-label="Interactive 3D model of the mechanism. Drag, or use the left and right arrow keys, to turn it."></canvas>
+            <p class="cadview-status" data-cadview-status role="status" hidden></p>
+            <div class="cadview-controls">
+              <div class="cadview-models" role="group" aria-label="Mechanism">
+                <button type="button" data-cadview-model="movement" aria-pressed="false">Movement</button>
+                <button type="button" data-cadview-model="reducer" aria-pressed="false">Reducer</button>
+                <button type="button" data-cadview-model="gripper" aria-pressed="false">Gripper</button>
+                <button type="button" data-cadview-model="pump" aria-pressed="false">Pump</button>
+              </div>
+              <button class="cadview-play" type="button" data-cadview-play aria-pressed="true">Pause</button>
+              <label class="cadview-explode">Take it apart
+                <input type="range" min="0" max="100" value="0" data-cadview-explode />
+              </label>
+            </div>
+          </div>
+
           <div class="deck deck--cad" data-deck aria-roledescription="image gallery">
             <div class="deck-stack" data-deck-stack>
-              <figure class="deck-card"><video data-deck-video muted loop playsinline preload="none" poster="assets/cad/cad-reel-poster.jpg"><source src="assets/cad/cad-reel.mp4" type="video/mp4" /></video></figure>
+              <figure class="deck-card"><video data-deck-video muted loop playsinline preload="none" poster="assets/cad/cad-reel-poster.jpg?v=2"><source src="assets/cad/cad-reel.mp4?v=2" type="video/mp4" /></video></figure>
               <!-- ordered as the work grew: the plate, its first version, then the same method on other parts -->
-              <figure class="deck-card"><img src="assets/cad/plate-v2-hero.webp" alt="Sport plate, second version: white base, dark snap-on frame, raised characters and emblem" loading="lazy" /></figure>
-              <figure class="deck-card"><img src="assets/cad/plate-v2-exploded.webp" alt="The same plate exploded: frame, six characters and the emblem lifted off the base" loading="lazy" /></figure>
-              <figure class="deck-card"><img src="assets/cad/plate-v2-detail.webp" alt="Close view of the raised characters seated in their pockets" loading="lazy" /></figure>
+              <figure class="deck-card"><img src="assets/cad/plate-v2-hero.webp?v=2" alt="Sport plate reading 46 WHB: white base, dark snap-on frame, raised characters and emblem" loading="lazy" /></figure>
+              <figure class="deck-card"><img src="assets/cad/plate-v2-exploded.webp?v=2" alt="The same plate exploded: frame, characters and emblem lifted off the base" loading="lazy" /></figure>
+              <figure class="deck-card"><img src="assets/cad/plate-v2-detail.webp?v=2" alt="Close view of the raised characters seated in their pockets" loading="lazy" /></figure>
               <figure class="deck-card"><img src="assets/cad/plate-v1-hero.webp" alt="The first version of the plate: a flat base with a blue centre panel and inlaid characters" loading="lazy" /></figure>
+              <figure class="deck-card"><img src="assets/cad/movement-hero.webp" alt="Watch movement demonstrator: brass gear train under a skeleton bridge, escape wheel and balance wheel on a green plate" loading="lazy" /></figure>
+              <figure class="deck-card"><img src="assets/cad/gripper-hero.webp" alt="Parallel gripper: two rack jaws driven by one pinion under a windowed cover, micro servo below" loading="lazy" /></figure>
+              <figure class="deck-card"><img src="assets/cad/pump-hero.webp" alt="Peristaltic pump head: three rollers on a rotor inside a round housing, silicone tube wrapped round the wall" loading="lazy" /></figure>
               <figure class="deck-card"><img src="assets/cad/reducer-hero.webp" alt="Planetary gear reducer mounted on a stepper motor, gears visible through the cover" loading="lazy" /></figure>
               <figure class="deck-card"><img src="assets/cad/reducer-exploded.webp" alt="The reducer exploded along its axis: flange, ring gear housing, sun, planets, carrier and cover" loading="lazy" /></figure>
               <figure class="deck-card"><img src="assets/cad/enclosure-hero.webp" alt="Snap-fit sensor enclosure with a star-pattern vent grille and wall-mount ears" loading="lazy" /></figure>
@@ -700,7 +726,7 @@
             </div>
             <div class="deck-ui">
               <button class="deck-nav" type="button" data-deck-prev aria-label="Previous">&#8249;</button>
-              <span class="deck-count" data-deck-count>1 / 11</span>
+              <span class="deck-count" data-deck-count>1 / 14</span>
               <button class="deck-nav" type="button" data-deck-next aria-label="Next">&#8250;</button>
             </div>
             <p class="deck-hint">drag, swipe, or use arrow keys</p>
@@ -712,16 +738,19 @@
           <h3 class="dossier-title" id="cad-title">The Print Bench</h3>
           <p class="dossier-lede">Physical parts, designed the way I build software. Every size is a parameter, every fit is checked before a gram of filament is spent, and every guess is written down as a guess.</p>
 
-          <p class="dossier-body">It started with a plate. The first version was two flat pieces. The second is sixteen bodies: a base, a frame that snaps on, and six characters that each click into their own pocket on thin sprung leaves, with a small key to release them. No glue anywhere something has to come out again. It is sized to the bed of my printer, and the bend and flex tests live in the file beside the geometry.</p>
+          <p class="dossier-body">It started with a plate. The first version was two flat pieces. The second is a kit: a base, a frame that snaps on, and every character seated in a pocket cut to its outline. On the first set the characters click in on thin sprung leaves, with a key to release the frame. No glue anywhere something has to come out again. It is sized to the bed of my printer.</p>
 
           <p class="dossier-body">The same method carries past a nameplate. A five to one planetary reducer that bolts to a stepper motor, with the sun, three planets and ring drawn to mesh. A sensor enclosure whose lid snaps shut on arms sized for the strain the plastic can take. A desk caddy pierced with the eight point star that runs through this site, ninety six of them, cut to print upright with no supports.</p>
+
+          <p class="dossier-body">Then the ones that move. Switch the gallery to Live and they run: a watch movement drawn large, barrel to escape wheel through a three hundred to one train, with the balance ticking beside it. A servo gripper whose two racks ride one pinion. A pump head that walks three rollers round a tube. Drag to turn them over, and slide to take them apart.</p>
 
           <p class="dossier-body">I model with an AI CAD partner, and I stay the engineer. I set the requirement, argue with the fit, and make the model prove itself before I trust it. A part on a screen is a claim. The printer is where it gets tested.</p>
 
           <ul class="dossier-facts">
             <li><span>Work</span> Parametric CAD, assemblies, design for printing</li>
             <li><span>Printer</span> Creality CR-10S · 300 × 300 × 400 mm</li>
-            <li><span>Plate</span> 16 bodies · 300 × 80 mm · snap fit</li>
+            <li><span>Plate</span> 300 × 80 mm · snap-on frame · seated characters</li>
+            <li><span>Movement</span> 17 bodies · 300:1 gear train</li>
             <li><span>Reducer</span> 5:1 planetary · 12 bodies · NEMA 17</li>
             <li><span>Rule</span> Check the fit before the print</li>
           </ul>
@@ -1590,6 +1619,7 @@
   <script src="js/film.js?v=19"></script>
   <script src="js/hero.js?v=23"></script>
   <script src="js/work.js?v=12"></script>
+  <script src="js/cadview.js?v=1"></script>
   <script src="js/heritage.js?v=13"></script>
   <script src="js/about.js?v=5"></script>
   <script src="js/nama.js?v=5"></script>
