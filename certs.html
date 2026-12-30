@@ -44,15 +44,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Bebas+Neue&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <!-- Nama's three faces, for /nama only. Fraunces carries the opsz, SOFT
-       and WONK axes the brand system sets by hand. -->
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..700,0..100,0..1&family=JetBrains+Mono:wght@400..600&family=Manrope:wght@300..700&display=swap" rel="stylesheet" />
   <link rel="icon" id="favicon" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23e7e5db'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css?v=40" />
   <link rel="stylesheet" href="work.css?v=21" />
   <link rel="stylesheet" href="heritage.css?v=21" />
   <link rel="stylesheet" href="about.css?v=9" />
-  <link rel="stylesheet" href="nama.css?v=16" />
+  <link rel="stylesheet" href="nama.css?v=17" />
+  <link rel="stylesheet" href="nama-handbook.css?v=1" />
   <link rel="stylesheet" href="type.css?v=11" />
   <link rel="stylesheet" href="certs.css?v=2" />
   <script>
@@ -124,9 +122,8 @@
         "alternateName": ["Nama", "نماء"],
         "url": "https://nama.hmsbuilds.com/",
         "logo": "https://hmsbuilds.com/assets/nama/mark.svg",
-        "description": "Data systems and AI architecture. Site Intelligence, its first product, reads Madinah's public land registers and returns a sourced plot report in a day rather than six weeks.",
+        "description": "Nama Solutions is an AI consultancy and development firm. We design, build and run business-critical solutions, so your best people can do the work only they can do.",
         "foundingDate": "2026",
-        "areaServed": "Madinah, Saudi Arabia",
         "founder": { "@id": "https://hmsbuilds.com/#hamza" },
         "owns": { "@id": "https://nama.hmsbuilds.com/#site-intelligence" },
         "subjectOf": { "@id": "https://hmsbuilds.com/nama#webpage" }
@@ -305,11 +302,11 @@
          beside the page it points at, so when this stops being news the
          markup and the rules come out in the same edit. -->
     <aside class="home-news" aria-label="Latest">
-      <a class="home-news-card rise" href="/nama">
+      <a class="home-news-card rise" href="/nama" data-nm-goto="nm-handbook">
         <span class="n-mark" aria-hidden="true"></span>
         <span class="home-news-body">
           <span class="home-news-tag">New</span>
-          <span class="home-news-line">Nama Site Intelligence is live. Six weeks of land research, in an afternoon.</span>
+          <span class="home-news-line">Where the Week Goes, Nama&rsquo;s new handbook. Don&rsquo;t guess where the week goes. Count it.</span>
         </span>
         <span class="home-news-go" aria-hidden="true">&rarr;</span>
       </a>
@@ -812,182 +809,252 @@
     </div>
     </div><!-- /page-work -->
 
-    <!-- ============ PAGE · NAMA — the business, in ninety seconds ============
-         Nama's own paper, green and brass, hosted inside this site's shell
-         rather than repainted in it. Tokens are scoped to .page--nama in
-         nama.css so nothing green escapes into the rest of the site.
+    <!-- ============ PAGE · NAMA — the firm, told through a movement ============
+         Nama Solutions is an AI consultancy and development firm: Audit. Build.
+         Run. The page says that in the site's own theme (paper ground, ink
+         splashes, the three faces) with Nama's green and brass as the accent,
+         scoped to .page--nama in nama.css so neither leaks into other pages.
 
-         Ordered the way you would catch someone up out loud: what it does,
-         why anyone needs it, what actually arrives, what is behind it, what
-         it refuses to claim, and who built it. The deal sheet is the
-         centrepiece and it arrives early, because showing the tagged
-         document explains the product faster than a paragraph about it. -->
+         The first screenful is a story with a sticky picture: the firm's new
+         handbook, Where the Week Goes, as a 3D book. It opens as the reader
+         scrolls and turns one page per step, then shuts and stands up as its
+         own announcement. Driven by js/nama.js.
+
+         FAILS VISIBLE. Every step of text is complete in the markup, and with
+         no script the book simply rests closed, showing its cover.
+
+         Copy follows nama-firm-launch/marketing/positioning.md: outcome first,
+         one short line per idea, no invented figures, and the literal line
+         sits next to every metaphor. -->
     <div class="page page--nama" id="page-nama" data-page="nama">
-    <h1 class="sr-only">Nama Solutions and Site Intelligence</h1>
+    <h1 class="sr-only">Nama Solutions</h1>
 
-    <section class="n-hero">
-      <div class="n-wrap">
-        <div class="n-hero-head rise">
-          <span class="n-lockup">
+    <section class="nm-story" data-nm-story>
+      <div class="nm-steps">
+
+        <div class="nm-step nm-hero" data-nm-step>
+          <span class="n-lockup rise">
             <span class="n-mark" aria-hidden="true"></span>
             <span class="n-lockup-name">Nama</span>
             <span class="n-lockup-rule" aria-hidden="true"></span>
             <span class="n-lockup-desc">Solutions</span>
           </span>
-          <span class="n-live"><span class="n-live-dot" aria-hidden="true"></span>Live &middot; Madinah pilot</span>
+          <h2 class="nm-title rise">Do more with the <em>team you have</em>.</h2>
+          <p class="nm-lede rise">We design, build and run business-critical AI solutions, so your best people can do the work only they can do.</p>
+          <div class="nm-actions rise">
+            <a class="cta" href="https://nama.hmsbuilds.com" target="_blank" rel="noopener">Open Nama&nbsp;&rarr;</a>
+            <a class="cta ghost" href="/nama" data-nm-goto="nm-handbook">The new handbook</a>
+          </div>
+          <p class="nm-cue" aria-hidden="true">Scroll to open it</p>
         </div>
 
-        <h2 class="rise">Six weeks of land research, in an afternoon.</h2>
-        <p class="n-hero-lede rise">Site Intelligence, our pilot product, reads Madinah&rsquo;s public land registers and returns a same-day plot report for land developers and valuers. Every figure names the record it came from.</p>
-
-        <div class="n-hero-actions rise">
-          <a class="n-cta" href="https://nama.hmsbuilds.com" target="_blank" rel="noopener">Open Nama <span aria-hidden="true">&rarr;</span></a>
-          <span class="n-cost">nama.hmsbuilds.com</span>
+        <div class="nm-step" data-nm-step>
+          <p class="kicker">The problem</p>
+          <h3 class="nm-h">Where does the week go?</h3>
+          <p class="nm-p">Email, quotes, data entry, chasing. Each job is small. Together they take the week.</p>
         </div>
 
-        <!-- The whole business case as three beats. The gap between how fast
-             a deal moves and how slowly the record reads IS the product. -->
-        <div class="n-gap rise">
-          <div class="n-beat">
-            <p class="n-beat-k">A deal closes in</p>
-            <p class="n-beat-v">5 days</p>
+        <div class="nm-step" data-nm-step>
+          <p class="kicker"><span class="nm-n">01</span> Audit</p>
+          <h3 class="nm-h">First we count it.</h3>
+          <p class="nm-p">We find where your team&rsquo;s time goes and what is worth handing over. You get a written map and a clear quote.</p>
+        </div>
+
+        <div class="nm-step" data-nm-step>
+          <p class="kicker"><span class="nm-n">02</span> Build</p>
+          <h3 class="nm-h">Then we build the system that does the routine work.</h3>
+          <p class="nm-p">It reads, checks and drafts across the tools you already use. A person approves what matters.</p>
+        </div>
+
+        <div class="nm-step" data-nm-step>
+          <p class="kicker"><span class="nm-n">03</span> Run</p>
+          <h3 class="nm-h">And we keep it running.</h3>
+          <p class="nm-p">Live in your stack and watched after launch. If something breaks, we know first.</p>
+          <p class="nm-motto">It prepares. You decide.</p>
+        </div>
+
+        <!-- THE HANDBOOK, announced where the story lands: the book that has
+             been open beside the text shuts and stands up. Value first (owner,
+             29 Dec 2026): no offer, no form, and "free" is not the headline. -->
+        <div class="nm-step nm-launch" id="nm-handbook" data-nm-step>
+          <p class="kicker">New &middot; the handbook</p>
+          <h3 class="nm-h nm-launch-title">Don&rsquo;t guess where the week goes. <span>Count it.</span></h3>
+          <p class="nm-p"><b>Where the Week Goes</b> is our practical guide to finding out what fills your team&rsquo;s week, and handing some of it back. The method needs a pen, one page and one normal week.</p>
+          <div class="nm-actions">
+            <a class="cta" href="https://nama.hmsbuilds.com/book" target="_blank" rel="noopener">Read the handbook&nbsp;&rarr;</a>
+            <a class="cta ghost" href="https://nama.hmsbuilds.com/book/download" target="_blank" rel="noopener">PDF and EPUB</a>
           </div>
-          <div class="n-beat">
-            <p class="n-beat-k">Reading the register took</p>
-            <p class="n-beat-v">6 weeks</p>
+          <p class="nm-note">Written by Nama Solutions. No email needed.</p>
+        </div>
+
+      </div>
+
+      <!-- The picture: the handbook as a real box of planes, built in CSS so
+           its pages are type and not a texture. js/nama.js turns the leaves
+           with the scroll. Decorative and hidden from screen readers: the
+           steps beside it say everything it shows. The pages illustrate the
+           book's three moves; they are not facsimiles of its pages. -->
+      <div class="nm-stage" data-nm-stage aria-hidden="true">
+        <div class="nm-scene">
+          <div class="nm-rig" data-nm-rig>
+            <div class="nm-tome">
+              <span class="nm-tome-back"></span>
+              <span class="nm-tome-edge nm-tome-edge--fore"></span>
+              <span class="nm-tome-edge nm-tome-edge--foot"></span>
+              <span class="nm-tome-spine"></span>
+
+              <!-- the last right-hand page: it never turns -->
+              <div class="nm-face nm-face--base" data-nm-ticks>
+                <p class="nm-pg-folio">Worksheet</p>
+                <p class="nm-pg-field"><span>The job</span><b>Late invoices</b></p>
+                <ul class="nm-pg-checks">
+                  <li><svg viewBox="0 0 20 20"><path class="nm-ink-stroke" style="--i:0" pathLength="1" d="M3 11l5 5L17 4" /></svg>Changed it</li>
+                  <li><svg viewBox="0 0 20 20"><path class="nm-ink-stroke" style="--i:1" pathLength="1" d="M3 11l5 5L17 4" /></svg>Checked that it worked</li>
+                </ul>
+                <p class="nm-pg-foot">Example</p>
+              </div>
+
+              <div class="nm-leaf" data-nm-leaf="3">
+                <div class="nm-face">
+                  <p class="nm-pg-folio">Four questions</p>
+                  <ol class="nm-pg-asks">
+                    <li>Stop it.</li>
+                    <li>Shrink it.</li>
+                    <li>Move it.</li>
+                    <li class="is-key">Give it to a system.</li>
+                  </ol>
+                </div>
+                <div class="nm-face nm-face--back">
+                  <p class="nm-pg-num">3</p>
+                  <p class="nm-pg-big">Fix one job.</p>
+                  <p class="nm-pg-note">Ten worksheets to change it, and check that it worked.</p>
+                </div>
+              </div>
+
+              <div class="nm-leaf" data-nm-leaf="2">
+                <div class="nm-face">
+                  <p class="nm-pg-folio">One working week</p>
+                  <div class="nm-pg-tally" data-nm-tallysheet></div>
+                  <p class="nm-pg-foot">Example</p>
+                </div>
+                <div class="nm-face nm-face--back">
+                  <p class="nm-pg-num">2</p>
+                  <p class="nm-pg-big">Ask four questions.</p>
+                  <p class="nm-pg-note">Stop it, shrink it, move it, or give it to a system.</p>
+                </div>
+              </div>
+
+              <div class="nm-leaf" data-nm-leaf="1">
+                <div class="nm-face">
+                  <p class="nm-pg-folio">Where the Week Goes</p>
+                  <p class="nm-pg-big">Where does the week go?</p>
+                  <ul class="nm-pg-list">
+                    <li><span>Email</span><b>?</b></li>
+                    <li><span>Quotes</span><b>?</b></li>
+                    <li><span>Data entry</span><b>?</b></li>
+                    <li><span>Chasing</span><b>?</b></li>
+                    <li><span>Paperwork</span><b>?</b></li>
+                  </ul>
+                </div>
+                <div class="nm-face nm-face--back">
+                  <p class="nm-pg-num">1</p>
+                  <p class="nm-pg-big">Count one week.</p>
+                  <p class="nm-pg-note">A one-page tally, five minutes a day.</p>
+                </div>
+              </div>
+
+              <div class="nm-leaf nm-leaf--cover" data-nm-leaf="0">
+                <div class="nm-face nm-face--cover">
+                  <img src="assets/nama/book-cover-800.webp"
+                       srcset="assets/nama/book-cover-400.webp 400w, assets/nama/book-cover-800.webp 800w"
+                       sizes="(max-width: 860px) 180px, 340px" width="800" height="1200" alt="" decoding="async" />
+                </div>
+                <div class="nm-face nm-face--back nm-face--endpaper"></div>
+              </div>
+            </div>
           </div>
-          <div class="n-beat n-beat--ours">
-            <p class="n-beat-k">Site Intelligence takes</p>
-            <p class="n-beat-v">an afternoon</p>
+        </div>
+        <ol class="nm-rail">
+          <li data-nm-rail-step="2">Audit</li>
+          <li data-nm-rail-step="3">Build</li>
+          <li data-nm-rail-step="4">Run</li>
+        </ol>
+        <p class="nm-hint">Pages are illustrative</p>
+      </div>
+    </section>
+
+    <!-- WHAT IT TAKES OFF YOUR PLATE. Six jobs every business has, named by
+         department and never by one industry. Same six, same wording, as the
+         firm's homepage. -->
+    <section class="nm-sec">
+      <div class="nm-wrap">
+        <header class="nm-sec-head rise">
+          <p class="kicker">What it takes off your plate</p>
+          <h2 class="nm-title nm-title--sec">The jobs your team could stop doing <em>by hand</em>.</h2>
+        </header>
+
+        <ul class="nm-jobs">
+          <li class="nm-job rise">
+            <p class="nm-job-area">Every team</p>
+            <h3>Your inbox, sorted before you open it.</h3>
+            <p class="nm-job-yours">Nothing is sent without your OK.</p>
+          </li>
+          <li class="nm-job rise">
+            <p class="nm-job-area">Sales</p>
+            <h3>Quotes drafted while the lead is still warm.</h3>
+            <p class="nm-job-yours">You check the numbers and send it.</p>
+          </li>
+          <li class="nm-job rise">
+            <p class="nm-job-area">Operations</p>
+            <h3>Orders in your system, without the typing.</h3>
+            <p class="nm-job-yours">You review anything it isn&rsquo;t sure about.</p>
+          </li>
+          <li class="nm-job rise">
+            <p class="nm-job-area">Finance</p>
+            <h3>Late invoices followed up, without the awkward emails.</h3>
+            <p class="nm-job-yours">You approve the reminders.</p>
+          </li>
+          <li class="nm-job rise">
+            <p class="nm-job-area">Customer service</p>
+            <h3>&ldquo;Where&rsquo;s my order?&rdquo; answered without the lookup.</h3>
+            <p class="nm-job-yours">You send it. Complaints go to a person.</p>
+          </li>
+          <li class="nm-job rise">
+            <p class="nm-job-area">Admin</p>
+            <h3>Missing paperwork, chased without anyone chasing.</h3>
+            <p class="nm-job-yours">You approve each reminder before it goes out.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- THE FIRST PRODUCT. Proof that the firm ships, kept to one plate. The
+         full story is the case file on Projects. -->
+    <section class="nm-sec nm-sec--tight">
+      <div class="nm-wrap">
+        <div class="nm-proof nm-ink rise">
+          <div class="nm-proof-copy">
+            <p class="kicker">In use &middot; our first product</p>
+            <h3 class="nm-h">Site Intelligence</h3>
+            <p class="nm-p">Reads Madinah&rsquo;s public land register and drafts a development deal sheet, with every figure marked against its source record.</p>
+          </div>
+          <div class="nm-actions">
+            <a class="cta" href="/projects">Read the case file</a>
+            <a class="cta ghost" href="https://nama.hmsbuilds.com/products/site-intelligence" target="_blank" rel="noopener">See the product</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- WHAT ARRIVES. The specimen does the explaining. -->
-    <section class="n-sec">
-      <div class="n-wrap">
-        <div class="n-sec-head rise">
-          <p class="n-label">What arrives</p>
-          <h2>A document developers and valuers can check.</h2>
-          <!-- The three states, shown rather than described. -->
-          <p class="n-legend">
-            <span class="n-tag n-tag-rec">From record</span>
-            <span class="n-tag n-tag-asm">Assumption</span>
-            <span class="n-tag n-tag-non">No figure</span>
-          </p>
-        </div>
-
-        <div class="n-sheet-wrap rise" data-print>
-          <div class="n-sheet">
-            <div class="n-sheet-head">
-              <span class="n-sheet-plot">Plot 887 &middot; Plan <bdo dir="ltr">6\ف\1408</bdo></span>
-              <span class="n-sheet-ar" lang="ar" dir="rtl">قطعة 887 مخطط 6\ف\1408</span>
-              <p class="n-sheet-where">Amanat Al Madinah &middot; inside the Haram boundary</p>
-            </div>
-
-            <div class="n-row">
-              <span class="n-row-k">Plot area</span>
-              <span class="n-row-v">635.32 m&sup2;</span>
-              <span class="n-tag n-tag-rec">From record</span>
-            </div>
-            <div class="n-row">
-              <span class="n-row-k">Permitted use</span>
-              <span class="n-row-v">Residential</span>
-              <span class="n-tag n-tag-rec">From record</span>
-            </div>
-            <div class="n-row">
-              <span class="n-row-k">Envelope</span>
-              <span class="n-row-v">5 floors &times; 0.60</span>
-              <span class="n-tag n-tag-rec">From record</span>
-            </div>
-            <div class="n-row">
-              <span class="n-row-k">Land comparables</span>
-              <span class="n-row-v">2,590 sales</span>
-              <span class="n-tag n-tag-rec">From record</span>
-            </div>
-            <div class="n-row n-row--asm">
-              <span class="n-row-k">Construction cost</span>
-              <span class="n-row-v">placeholder</span>
-              <span class="n-tag n-tag-asm">Assumption</span>
-            </div>
-            <div class="n-row n-row--nck">
-              <span class="n-row-k">Distance to the Mosque</span>
-              <span class="n-row-v">not checked</span>
-              <span class="n-tag n-tag-nck">Not checked</span>
-            </div>
-
-            <p class="n-sheet-foot">Specimen sheet</p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- BEHIND IT. Proof, in one screen. -->
-    <section class="n-sec n-sec--sunk">
-      <div class="n-wrap">
-        <div class="n-sec-head rise">
-          <p class="n-label">Behind it</p>
-          <h2>Three public registers, read end to end.</h2>
-        </div>
-
-        <div class="n-figs rise">
-          <div class="n-fig"><p class="n-fig-n">402,656</p><p class="n-fig-cap">Plots on the register</p></div>
-          <div class="n-fig"><p class="n-fig-n">10,659</p><p class="n-fig-cap">Subdivision plans</p></div>
-          <div class="n-fig"><p class="n-fig-n">2,590</p><p class="n-fig-cap">Recorded sales</p></div>
-        </div>
-
-        <p class="n-src rise">Parcels and building rules come from Amanat Al Madinah, recorded sales from the Ministry of Justice, and rental indicators from REGA.</p>
-
-        <!-- The caveat stays. It is the argument, not a disclaimer bolted on. -->
-        <p class="n-limit rise">Cost inputs are yours to set. The sheet sits alongside a chartered valuation, not instead of one.</p>
-      </div>
-    </section>
-
-    <!-- THE COMPANY AND THE PRODUCT, side by side.
-         The page never said what the business is, and "Nama Solutions" read
-         as a label on a logo. Stated as a pair because the two are easiest
-         to understand against each other: one is the thing that builds, the
-         other is the thing that got built. -->
-    <section class="n-sec n-sec--sunk">
-      <div class="n-wrap">
-        <div class="n-sec-head rise">
-          <p class="n-label">Nama Solutions</p>
-          <h2>The infrastructure, and what we shipped on it.</h2>
-        </div>
-
-        <div class="n-pair">
-          <div class="n-pane rise">
-            <div class="n-pane-top">
-              <span class="n-mark" aria-hidden="true"></span>
-              <h3>Nama Solutions</h3>
-            </div>
-            <p class="n-pane-meta">The company &middot; founded 2026</p>
-            <p>AI infrastructure and architecture for teams that hold the data and not the answer: ingestion and provenance, the reasoning layer above it, and the interface they work in.</p>
-          </div>
-
-          <div class="n-pane rise">
-            <div class="n-pane-top">
-              <h3>Site Intelligence</h3>
-            </div>
-            <p class="n-pane-meta">The product &middot; Madinah pilot</p>
-            <p>Turns three public land registers into a single plot report, with every figure traced to its source.</p>
-            <p class="n-pane-punch">Six weeks of work becomes one afternoon.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- The close, in Hamza's voice rather than Nama's. -->
-    <section class="n-close">
-      <div class="n-wrap">
-        <h2 class="rise">Built to solve.</h2>
-        <p class="rise">Nama Solutions builds data systems and AI architecture. Site Intelligence is the first product to run on that infrastructure.</p>
-
-        <div class="n-hero-actions rise">
-          <a class="n-cta" href="https://nama.hmsbuilds.com" target="_blank" rel="noopener">Open Nama <span aria-hidden="true">&rarr;</span></a>
-          <a class="n-cta n-cta--ghost" href="/projects">Read the case file</a>
+    <!-- The close, in Hamza's voice rather than Nama's, on an ink band. -->
+    <section class="nm-close nm-ink">
+      <div class="nm-wrap">
+        <p class="kicker rise">Founder &middot; 2026</p>
+        <h2 class="nm-title rise">Give your team its <em>time back</em>.</h2>
+        <p class="nm-close-p rise">I founded Nama Solutions to build the systems a business runs on, and to stay and run them.</p>
+        <div class="nm-actions rise">
+          <a class="cta" href="https://nama.hmsbuilds.com/#start" target="_blank" rel="noopener">Start a project&nbsp;&rarr;</a>
+          <a class="cta ghost" href="https://nama.hmsbuilds.com/how-we-work" target="_blank" rel="noopener">How we work</a>
         </div>
       </div>
     </section>
@@ -1508,7 +1575,7 @@
       <div class="now-inner">
         <p class="now-label rise">Right now</p>
         <ul class="now-list">
-          <li class="rise">Running Nama Solutions. <a class="now-link" href="/nama">Site Intelligence is live in Madinah</a>.</li>
+          <li class="rise">Running Nama Solutions. <a class="now-link" href="/nama">The handbook, Where the Week Goes, is out</a>.</li>
           <li class="rise">Learning whatever the next build turns out to need.</li>
           <li class="rise">On the mat most weeks, and in the mountains when I can get there.</li>
         </ul>
@@ -1661,7 +1728,7 @@
   <script src="js/cadview.js?v=2"></script>
   <script src="js/heritage.js?v=13"></script>
   <script src="js/about.js?v=5"></script>
-  <script src="js/nama.js?v=5"></script>
+  <script src="js/nama.js?v=6"></script>
   <script src="js/certs.js?v=2"></script>
 </body>
 </html>

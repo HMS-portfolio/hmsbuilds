@@ -1,0 +1,274 @@
+/* ============================================================
+   THE HANDBOOK, AS AN OBJECT — the 3D book on the Nama page
+   ============================================================
+   Split from nama.css, which lays out the page and the ink plate this
+   stands on. Loaded straight after it; the colour tokens it reads
+   (--nm-cream, --nm-navy, --nm-red ...) are declared there on .page--nama.
+
+   Motion comes from js/nama.js, which only writes the custom properties
+   listed below. */
+
+/* Planes in one preserve-3d box: a back board, a block of pages with two
+   visible edges, a spine, three leaves and the front board. Each leaf hinges
+   on the spine (its own left edge) and carries two faces, so a turned leaf
+   shows its reverse as the next left-hand page.
+
+   Everything is sized from one length, --tw, the closed book's width, taken
+   from the plate with container units. Type inside the pages is set in em of
+   a size derived from --tw, so the pages scale as a picture would.
+
+   js/nama.js writes the custom properties below, per frame, from the scroll.
+   Their defaults are the closed book at rest, which is what a reader sees if
+   the script never runs.
+     --open        0 shut, 1 lying open (moves the spine to the middle)
+     --rx --ry     how the whole book is tipped and turned, degrees
+     --grow        scale
+     --turn        per leaf: 0 on the right-hand stack, 1 turned to the left
+     --z           per leaf: its height in the stack, px
+     --lift        per leaf: 0 flat, 1 mid-turn (drives the turning shadow)  */
+.nm-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  isolation: isolate;                          /* the book's planes stay under the rail */
+  perspective: 1700px;
+  perspective-origin: 50% 42%;
+}
+.nm-rig {
+  --tw: 280px;                                 /* where container units are missing */
+  --th: calc(var(--tw) * 1.5);
+  --thick: calc(var(--tw) * 0.065);
+  --open: 0;
+  --rx: 6deg;
+  --ry: -30deg;
+  --grow: 1;
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: scale(var(--grow)) rotateX(var(--rx)) rotateY(var(--ry));
+  font-size: calc(var(--tw) / 21);
+}
+/* A custom property cannot fall back by being declared twice, so the
+   container-unit size is opted into where the unit exists. */
+@supports (width: 1cqw) {
+  .nm-rig { --tw: min(37cqw, 41cqh); }
+}
+.nm-tome {
+  position: absolute;
+  left: 0;
+  top: calc(var(--th) / -2);
+  width: var(--tw);
+  height: var(--th);
+  transform-style: preserve-3d;
+  /* shut, the book is centred on the rig; open, its spine is */
+  transform: translateX(calc(var(--tw) * (var(--open) - 1) / 2));
+  color: var(--nm-navy);
+}
+.nm-tome-back,
+.nm-tome-edge,
+.nm-tome-spine { position: absolute; display: block; }
+/* the shadow it rests on: wider once the book is lying open */
+.nm-tome::before {
+  content: "";
+  position: absolute;
+  inset: 4% -6% -5% calc(var(--open) * -100% - 6%);
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0));
+  transform: translateZ(-14px);
+  filter: blur(10px);
+  pointer-events: none;
+}
+.nm-tome-back {
+  inset: 0;
+  background: var(--nm-cream);
+  border-radius: 2px 5px 5px 2px;
+  box-shadow: 0 0 0 1px rgba(23, 33, 58, 0.18);
+}
+/* the page block, seen from the fore edge and from the foot */
+.nm-tome-edge { background: repeating-linear-gradient(0deg, #fbf8f1 0 1.5px, #d8cfba 1.5px 2.5px); }
+.nm-tome-edge--fore {
+  top: 2px;
+  bottom: 2px;
+  left: calc(100% - 3px);
+  width: var(--thick);
+  transform-origin: 0 50%;
+  transform: rotateY(-90deg);
+  background: repeating-linear-gradient(90deg, #fbf8f1 0 1.5px, #d8cfba 1.5px 2.5px);
+}
+.nm-tome-edge--foot {
+  left: 2px;
+  right: 3px;
+  top: calc(100% - 2px);
+  height: var(--thick);
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+}
+.nm-tome-spine {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: calc(var(--thick) + 4px);
+  transform-origin: 0 50%;
+  transform: rotateY(-90deg);
+  background: linear-gradient(90deg, #222e4d, var(--nm-navy) 55%, #0f1728);
+  opacity: calc(1 - var(--open));
+}
+
+.nm-leaf {
+  --turn: 0;
+  --z: 0px;
+  --lift: 0;
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 0 50%;
+  transform: translateZ(var(--z)) rotateY(calc(var(--turn) * -180deg));
+  will-change: transform;
+}
+/* resting heights for a book nobody has scripted: boards outside, leaves between */
+.nm-leaf[data-nm-leaf="3"] { --z: calc(var(--thick) + 1px); }
+.nm-leaf[data-nm-leaf="2"] { --z: calc(var(--thick) + 2px); }
+.nm-leaf[data-nm-leaf="1"] { --z: calc(var(--thick) + 3px); }
+.nm-leaf[data-nm-leaf="0"] { --z: calc(var(--thick) + 4px); }
+
+.nm-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 2.1em 1.9em 1.7em 2.3em;
+  overflow: hidden;
+  background: #fbf8f1;
+  border-radius: 1px 4px 4px 1px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+/* the gutter: every page darkens toward the spine */
+.nm-face::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(23, 33, 58, 0.16), rgba(23, 33, 58, 0) 13%);
+  pointer-events: none;
+}
+/* the turning shadow: a leaf loses light as it stands up */
+.nm-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #0f1728;
+  opacity: calc(var(--lift, 0) * 0.3);   /* the default matters: the base page has no --lift */
+  pointer-events: none;
+}
+.nm-face--back {
+  transform: rotateY(180deg);
+  padding: 2.1em 2.3em 1.7em 1.9em;
+  border-radius: 4px 1px 1px 4px;
+  justify-content: center;
+}
+.nm-face--back::before { background: linear-gradient(270deg, rgba(23, 33, 58, 0.16), rgba(23, 33, 58, 0) 13%); }
+.nm-face--base { transform: translateZ(var(--thick)); }
+.nm-face--cover { padding: 0; background: var(--nm-cream); border-radius: 2px 5px 5px 2px; }
+.nm-face--cover::before { background: linear-gradient(90deg, rgba(23, 33, 58, 0.22), rgba(23, 33, 58, 0) 5%); }
+.nm-face--cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nm-face--endpaper { background: var(--nm-cream); }
+
+/* ---- what is printed on the pages ---- */
+.nm-pg-folio,
+.nm-pg-foot {
+  font-family: var(--font-body);
+  font-size: 0.62em;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--nm-navy-soft);
+}
+.nm-pg-foot { margin-top: auto; }
+.nm-pg-num {
+  font-family: var(--font-title);
+  font-size: 4.6em;
+  line-height: 0.9;
+  color: var(--nm-red);
+}
+.nm-pg-big {
+  margin-top: 0.5em;
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: 2.15em;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.nm-pg-note { margin-top: 0.9em; font-size: 0.92em; line-height: 1.45; color: var(--nm-navy-soft); }
+.nm-pg-list { list-style: none; margin-top: 1.5em; }
+.nm-pg-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.62em 0;
+  border-bottom: 1px dotted rgba(23, 33, 58, 0.4);
+  font-size: 1.02em;
+}
+.nm-pg-list b { font-family: var(--font-title); font-weight: 600; color: var(--nm-red); }
+.nm-pg-asks {
+  list-style: none;
+  margin-top: 1.6em;
+  counter-reset: ask;
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: 1.75em;
+  line-height: 1.1;
+}
+.nm-pg-asks li { counter-increment: ask; display: flex; gap: 0.6em; padding: 0.42em 0; }
+.nm-pg-asks li::before {
+  content: counter(ask);
+  font-family: var(--font-body);
+  font-size: 0.4em;
+  font-weight: 600;
+  padding-top: 0.75em;
+  color: var(--nm-navy-soft);
+}
+.nm-pg-asks .is-key { color: var(--nm-red-text); }
+.nm-pg-field { margin-top: 1.8em; display: flex; flex-direction: column; gap: 0.35em; padding-bottom: 0.7em; border-bottom: 1px solid rgba(23, 33, 58, 0.4); }
+.nm-pg-field span { font-size: 0.62em; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--nm-navy-soft); }
+.nm-pg-field b { font-family: var(--font-title); font-weight: 600; font-size: 1.6em; line-height: 1.1; }
+.nm-pg-checks { list-style: none; margin-top: 1.5em; }
+.nm-pg-checks li { display: flex; align-items: center; gap: 0.8em; padding: 0.5em 0; font-size: 1.02em; }
+.nm-pg-checks svg {
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
+  overflow: visible;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(23, 33, 58, 0.5);
+}
+
+/* Hand-drawn strokes: tally marks and ticks. Each is one path of length 1,
+   drawn by how far --t has come through the --n strokes of its sheet. --t
+   defaults to 1, so a sheet nobody has scripted is already filled in. */
+.nm-ink-stroke {
+  fill: none;
+  stroke: var(--nm-navy);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - clamp(0, var(--t, 1) * var(--n, 1) - var(--i), 1));
+}
+.nm-ink-stroke--strike { stroke: var(--nm-red); }
+.nm-pg-checks .nm-ink-stroke { stroke: var(--nm-red); stroke-width: 2.8; }
+.nm-pg-tally { margin-top: 1.5em; display: flex; flex-direction: column; gap: 1.05em; }
+.nm-tally-row { display: flex; flex-direction: column; gap: 0.35em; }
+.nm-tally-row span { font-size: 0.86em; }
+.nm-tally-row svg { display: block; height: 1.75em; width: auto; align-self: flex-start; overflow: visible; }
+
+/* On a phone the plate is wide and short, so the book is sized by its height. */
+@media (max-width: 860px) {
+  .nm-scene { overflow: hidden; border-radius: 18px; }
+  .nm-rig { --tw: 120px; top: 46%; }
+  @supports (width: 1cqw) {
+    .nm-rig { --tw: min(30cqw, 52cqh); }
+  }
+}
