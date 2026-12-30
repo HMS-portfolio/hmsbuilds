@@ -305,16 +305,7 @@
   transition: color 0.4s ease, border-color 0.4s ease;
 }
 .nm-rail li.is-on { color: var(--ink-text); border-top-color: var(--ink-accent); }
-.nm-hint {
-  position: absolute;
-  z-index: 1;
-  right: clamp(18px, 3vw, 34px);
-  bottom: clamp(18px, 3vw, 30px);
-  font-size: 0.66rem;
-  letter-spacing: var(--track-caps);
-  text-transform: uppercase;
-  color: rgba(243, 241, 230, 0.46);
-}
+
 
 
 /* ============ the announcement: the story's last step ============
@@ -473,7 +464,6 @@
   }
   .nm-hero { min-height: 0; padding-top: 34px; }
   .nm-hero .nm-title { max-width: none; }
-  .nm-hint { display: none; }
   .nm-rail { left: 14px; bottom: 12px; gap: 12px; font-size: 0.6rem; }
 
   .nm-launch { min-height: calc(100svh - var(--nm-stage-top) - var(--nm-stage-h)); }
