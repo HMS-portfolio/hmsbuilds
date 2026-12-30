@@ -58,7 +58,7 @@
   const TILT_FOLLOW = 4;
 
   /* The tally on the "count one week" page: jobs and how many marks each
-     gets. Example numbers, labelled as such on the page. */
+     gets. Made-up numbers for the picture, not client figures. */
   const TALLY_ROWS = [
     { job: "Email", marks: 14 },
     { job: "Quotes", marks: 8 },

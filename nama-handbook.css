@@ -176,8 +176,7 @@
 .nm-face--endpaper { background: var(--nm-cream); }
 
 /* ---- what is printed on the pages ---- */
-.nm-pg-folio,
-.nm-pg-foot {
+.nm-pg-folio {
   font-family: var(--font-body);
   font-size: 0.62em;
   font-weight: 600;
@@ -185,7 +184,6 @@
   text-transform: uppercase;
   color: var(--nm-navy-soft);
 }
-.nm-pg-foot { margin-top: auto; }
 .nm-pg-num {
   font-family: var(--font-title);
   font-size: 4.6em;
