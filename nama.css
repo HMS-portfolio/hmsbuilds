@@ -1,122 +1,76 @@
 /* ============================================================
-   NAMA · SITE INTELLIGENCE — the company page
+   NAMA SOLUTIONS — the firm's page on this site
    ============================================================
 
-   This page is a GUEST, not a convert. Everywhere else on this site the
-   ground is warm grey paper with gold ink; here it is Nama's own paper with
-   Nama's own green and brass, because a brand page that renders the brand in
-   somebody else's colours is not showing you the brand.
+   The page wears THIS site's theme: the warm grey paper ground, ink splashes
+   used as a device, Bebas for headlines, Garamond for titles, Inter for
+   everything read at length. What makes it Nama's is the accent. The gold
+   that signs the rest of the site is swapped, on this page only, for the two
+   colours in Nama's mark: the green of the bracket and the brass of the
+   square. Both hexes are the firm's own (nama-site app/firm/firm.module.css)
+   and must not be retuned here.
 
-   Every value below is lifted from nama-site/docs/brand-guidelines.md v3.0,
-   which is itself generated from the running product's globals.css. If a
-   token here disagrees with that file, that file wins.
+   TOKENS ARE SCOPED ON PURPOSE. They sit on .page--nama (and on the two
+   small pieces of Nama that appear elsewhere: the Home announcement and the
+   Projects card logo), never on :root, so nothing green escapes into the
+   rest of the site.
 
-   TOKENS ARE SCOPED TO .page--nama ON PURPOSE. They are declared on the page
-   element rather than :root so nothing green can escape into the rest of the
-   site, and so the two systems can sit in one document without either one
-   having to know about the other.
-
-   The one rule from the brand guide that governs everything here:
-   never look more certain than the record is.                              */
+   One thing on this page moves with the scroll, the handbook on the ink
+   plate, and it FAILS VISIBLE: with no script it rests closed, showing its
+   cover, beside text that is complete without it. */
 
 .page--nama,
 .home-news,
 .nama-logo {
-  /* --- the code: two colours that MEAN something --- */
-  --n-green: #1f5c43;        /* on the record */
-  --n-green-2: #2e7a5a;      /* hover, gradient partner */
-  --n-brass: #8f6a1c;        /* derived, a labelled assumption */
-  --n-rust: #9b3f32;         /* no figure: the record will not carry it */
+  --n-green: #1f5c43;        /* the mark's bracket; also the action colour */
+  --n-green-2: #2e7a5a;      /* hover */
+  --n-green-deep: #173f2f;   /* pressed */
+  --n-brass: #8f6a1c;        /* the mark's square. A FILL, not a text colour */
+  --n-brass-text: #725315;   /* the only brass allowed as small type: 5.8:1 on the ground */
 
-  /* --- field tints --- */
-  --n-green-wash: #e8efea;
-  --n-brass-wash: #f5eedc;
-  --n-rust-wash: #f6eae7;
+  --n-paper: #fcfcfa;        /* Nama's own paper, for the mark to sit on */
+  --n-ink: #101814;
+  --n-mute: #5e6862;
+  --n-line: rgba(16, 40, 28, 0.16);
 
-  /* --- paper --- */
-  --n-paper: #fbfaf7;        /* warm white, never pure */
-  --n-paper-2: #f3f2ed;      /* recessed slabs */
-  --n-ink: #121714;          /* near-black, biased green. 17.37:1 */
-  --n-ink-2: #3c443e;        /* supporting prose. 9.63:1 */
-  --n-mute: #6c736e;         /* mono microtype. 4.74:1 on paper */
-  --n-mute-2: #8a918b;
-  --n-line: #deddd5;         /* hairlines. 1px, always */
-
-  /* Surface-corrected pair. --n-mute measures 4.34:1 on --n-paper-2 and
-     --n-brass measures 4.41:1, both under the 4.5 that .57rem mono needs.
-     These are the same hues taken down exactly far enough to clear it, and
-     they are used ONLY on the recessed slabs. New tinted surface means
-     re-measure; never assume a token carries over. */
-  --n-mute-on2: #656c67;
-  /* Measured on every ground this page actually puts small brass mono on:
-     4.78 on the brass wash, 4.93 on paper-2, 5.30 on paper. The uncorrected
-     --n-brass fails two of those three at 9px (4.27 and 4.41), so ALL brass
-     microtype here uses this, not just the recessed slabs. The full-strength
-     brass stays for graphics and for text above 14px. */
-  --n-brass-on2: #85631a;
-
-  --n-display: "Fraunces", "EB Garamond", Georgia, serif;
-  --n-body: "Manrope", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-  --n-data: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-
-  --n-frame: 1120px;
-  --n-gutter: clamp(1.25rem, 5vw, 4rem);
+  /* Nama's face is Geist, a plain sans with no monospace beside it. Inter is
+     already loaded for the whole site and is the same kind of letter, so the
+     wordmark borrows it instead of costing every page a second font file. */
+  --n-display: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --n-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --n-data: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 .page--nama {
-  background: var(--n-paper);
-  color: var(--n-ink);
-  font-family: var(--n-body);
-  padding-top: clamp(84px, 11vh, 118px);
+  /* the swap: every .kicker and headline <em> on this page reads the accent */
+  --accent: var(--n-green);
+  --accent-on-tint: var(--n-green);
+
+  /* the handbook's own cover colours, used only in its section */
+  --nm-cream: #efe7d6;
+  --nm-navy: #17213a;
+  --nm-navy-soft: #4a5268;
+  --nm-red: #d2452a;
+  --nm-red-text: #b5371f;    /* the red taken down until small type passes on cream */
+
+  --nm-frame: 1180px;
+  --nm-gutter: clamp(20px, 5vw, 64px);
+  --nm-nav-clear: clamp(84px, 11vh, 118px);
+
+  background: var(--bg);
+  color: var(--text);
 }
 
-/* Fraunces has an optical-size axis and two character axes. WONK 1 gives the
-   single-storey g that keeps the serif from reading corporate, and it is
-   allowed on headlines ONLY: a large number set in WONK must never look
-   playful. See brand guidelines §2.
-
-   THE :where() IS LOAD-BEARING. These are page-wide defaults, and a default
-   must never outrank the component it is a default for. Written plainly,
-   ".page--nama p" scores class-plus-element and beats every single-class rule
-   below that sits on a <p>, which silently reset the register figures to body
-   size. :where() contributes no specificity, so the defaults still apply and
-   still lose to anything more specific. */
-:where(.page--nama) :where(h2),
-:where(.page--nama) :where(h3) {
-  font-family: var(--n-display);
-  font-weight: 400;
-  font-variation-settings: "opsz" 144, "SOFT" 10, "WONK" 1;
-  letter-spacing: -0.018em;
-  line-height: 1.08;
-  text-wrap: balance;
-}
-:where(.page--nama) :where(h2) { font-size: clamp(1.85rem, 4vw, 3rem); }
-:where(.page--nama) :where(h3) { font-size: clamp(1.3rem, 2.4vw, 1.75rem); }
-
-:where(.page--nama) :where(p) { font-size: 1.03rem; line-height: 1.68; color: var(--n-ink-2); }
-
-.n-wrap {
-  max-width: var(--n-frame);
+.nm-wrap {
+  max-width: var(--nm-frame);
   margin: 0 auto;
-  padding-inline: var(--n-gutter);
-}
-
-/* ---------- the label: mono microtype, the surveyor's hand ---------- */
-.n-label {
-  font-family: var(--n-data);
-  font-size: 0.6rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--n-mute);
+  padding-inline: var(--nm-gutter);
 }
 
 /* ---------- the mark: a survey corner bracket, plot square opposite -------
-   Drawn in CSS so it scales with type and costs no request. Geometrically
-   identical to assets/nama/mark.svg: square is ~37% of the bracket span,
-   stroke ~10%, and the bracket stays OPEN. Never close the box, never fill
-   it, and never recolour the square green, which would claim a derived
-   figure is on the record.                                                */
+   Drawn in CSS so it scales with type and costs no request. The bracket
+   stays OPEN and the square stays brass. The mark always sits on paper:
+   never on ink, which is why the stage and the closing band do not carry it. */
 .n-mark {
   position: relative;
   display: inline-block;
@@ -135,421 +89,390 @@
   height: 7px;
   background: var(--n-brass);
 }
-/* ---------- the lockup: Nama, a hairline, then the descriptor ----------
-   The descriptor is subordinate. It labels, it does not announce.        */
-.n-lockup { display: flex; align-items: center; gap: 12px; }
+
+.n-lockup { display: inline-flex; align-items: center; gap: 12px; }
 .n-lockup-name {
   font-family: var(--n-display);
-  font-variation-settings: "opsz" 96, "SOFT" 10, "WONK" 0;
-  font-size: 1.5rem;
-  font-weight: 500;
-  color: var(--n-ink);
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--text);
   line-height: 1;
 }
-.n-lockup-rule { width: 1px; height: 20px; background: var(--n-line); }
+.n-lockup-rule { width: 1px; height: 20px; background: var(--line); }
 .n-lockup-desc {
   font-family: var(--n-data);
-  font-size: 0.57rem;
+  font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--n-mute);
+  color: var(--muted);
   white-space: nowrap;
 }
 
-/* ============ HERO ============ */
-.n-hero {
-  padding: clamp(38px, 6vh, 70px) 0 clamp(50px, 8vh, 96px);
-  border-bottom: 1px solid var(--n-line);
-}
-.n-hero-head { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-
-/* the announcement, stated once and factually */
-.n-live {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 13px;
-  border: 1px solid rgba(31, 92, 67, 0.32);
-  background: var(--n-green-wash);
-  border-radius: 2px;
-  font-family: var(--n-data);
-  font-size: 0.57rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
+/* ---------- type, in the site's three roles ---------- */
+.nm-title {
+  font-family: var(--font-display);
+  font-weight: 400;
   text-transform: uppercase;
-  color: var(--n-green);
+  font-size: clamp(3rem, 2rem + 4.4vw, 5.6rem);
+  line-height: var(--leading-display);
+  letter-spacing: var(--track-display);
+  text-wrap: balance;
+  color: var(--text);
 }
-.n-live-dot {
-  width: 6px;
-  height: 6px;
-  background: var(--n-green);
-  border-radius: 50%;
-  animation: n-pulse 2.4s ease-in-out infinite;
-}
-@keyframes n-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+.nm-title--sec { font-size: var(--step-7); max-width: 18ch; }
+.page--nama .nm-title em { color: var(--n-green); }
 
-.n-hero h2 {
-  margin: clamp(26px, 4vh, 40px) 0 0;
-  font-size: clamp(2.3rem, 5.4vw, 4.1rem);
-  line-height: 1.02;
-  max-width: 17ch;
+.nm-lede {
+  font-family: var(--font-title);
+  font-style: italic;
+  font-size: var(--step-2);
+  line-height: 1.45;
+  max-width: 34ch;
+  color: var(--text);
+  text-wrap: pretty;
 }
-.n-hero-lede { margin-top: 22px; max-width: 50ch; font-size: 1.1rem; }
-
-.n-hero-actions {
-  margin-top: clamp(28px, 4vh, 42px);
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  flex-wrap: wrap;
-}
-
-/* The one control on the page that is filled. Paper on green measures
-   7.53:1. 44px minimum touch target, and the focus ring is never removed. */
-.n-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  padding: 13px 26px;
-  border-radius: 2px;
-  background: var(--n-green);
-  color: var(--n-paper);
-  font-family: var(--n-body);
+.nm-h {
+  font-family: var(--font-title);
   font-weight: 600;
-  font-size: 0.92rem;
-  text-decoration: none;
-  transition: background 0.25s ease, transform 0.25s ease;
+  font-size: var(--step-5);
+  line-height: 1.12;
+  letter-spacing: var(--track-title);
+  max-width: 17ch;
+  text-wrap: balance;
 }
-.n-cta:hover { background: var(--n-green-2); transform: translateY(-1px); }
-.n-cta--ghost {
-  background: transparent;
+.nm-p {
+  margin-top: 16px;
+  font-size: var(--step-1);
+  line-height: var(--leading-body);
+  color: var(--muted);
+  max-width: 40ch;
+  text-wrap: pretty;
+}
+.nm-n { color: var(--n-brass-text); margin-right: 0.5em; font-variant-numeric: tabular-nums; }
+
+.nm-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+/* Buttons keep the site's shape and take Nama's colour. The filled one is
+   the firm's own key: paper on green measures 7.5:1. */
+.page--nama .cta {
+  color: var(--n-paper);
+  background: var(--n-green);
+  border-color: var(--n-green-deep);
+}
+.page--nama .cta:hover {
+  background: var(--n-green-2);
+  box-shadow: 0 10px 32px rgba(31, 92, 67, 0.22);
+}
+.page--nama .cta.ghost {
   color: var(--n-green);
-  border: 1px solid rgba(31, 92, 67, 0.4);
+  background: transparent;
+  border-color: rgba(31, 92, 67, 0.42);
 }
-.n-cta--ghost:hover { background: var(--n-green-wash); }
+.page--nama .cta.ghost:hover {
+  color: var(--n-green-deep);
+  background: rgba(31, 92, 67, 0.08);
+  border-color: var(--n-green);
+  box-shadow: none;
+}
 .page--nama a:focus-visible {
   outline: 2px solid var(--n-green);
   outline-offset: 3px;
 }
-.n-cost { font-family: var(--n-data); font-size: 0.57rem; letter-spacing: 0.12em;
-          text-transform: uppercase; color: var(--n-mute); }
 
-/* ============ THE GAP ============
-   The three numbers that are the entire reason the company exists, read as
-   one sentence broken across three columns. The label sits ABOVE its figure
-   so each column reads in order: "A deal closes in / 5 days". Only the third
-   is green, because green means on the record and the third beat is the only
-   one Nama is answerable for. */
-.n-gap {
-  margin-top: clamp(38px, 6vh, 64px);
+/* on an ink splash the same buttons move to the ink token family */
+.nm-ink .kicker { color: var(--ink-accent); }
+.page--nama .nm-ink .cta {
+  color: var(--ink);
+  background: var(--ink-accent);
+  border-color: var(--ink-accent);
+}
+.page--nama .nm-ink .cta:hover {
+  background: #f0cf9a;
+  box-shadow: 0 10px 32px rgba(230, 189, 124, 0.18);
+}
+.page--nama .nm-ink .cta.ghost {
+  color: var(--ink-text);
+  background: transparent;
+  border-color: rgba(243, 241, 230, 0.3);
+}
+.page--nama .nm-ink .cta.ghost:hover {
+  color: var(--ink-accent);
+  background: transparent;
+  border-color: var(--ink-accent);
+}
+.page--nama .nm-ink a:focus-visible { outline-color: var(--ink-accent); }
+
+
+/* ============================================================
+   THE STORY — text on paper, the handbook on ink
+   ============================================================
+   Two columns. The steps scroll; the stage is one ink plate that stays put
+   beside them for as long as the story lasts. */
+.nm-story {
+  --nm-stage-pad: 12px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-  border-top: 1px solid var(--n-line);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  max-width: 1560px;
+  margin-inline: auto;
 }
-.n-beat { padding: 22px 26px 22px 0; }
-.n-beat + .n-beat { padding-left: 26px; border-left: 1px solid var(--n-line); }
-.n-beat-k {
-  font-family: var(--n-data);
-  font-size: 0.57rem;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--n-mute);
+.nm-steps {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  padding-inline: var(--nm-gutter) clamp(16px, 3vw, 48px);
 }
-.n-beat-v {
-  margin-top: 9px;
-  font-family: var(--n-display);
-  /* WONK 0: a figure must never look playful */
-  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
-  font-size: clamp(1.5rem, 2.8vw, 2.05rem);
-  font-weight: 500;
-  color: var(--n-ink);
-  line-height: 1.05;
-}
-.n-beat--ours .n-beat-v { color: var(--n-green); }
 
-/* ============ shared section frame ============ */
-.n-sec { padding: clamp(52px, 8vh, 96px) 0; border-bottom: 1px solid var(--n-line); }
-.n-sec--sunk { background: var(--n-paper-2); }
-/* the corrected grey, on the surface it was measured against */
-.n-sec--sunk .n-label,
-.n-sec--sunk .n-fig-cap { color: var(--n-mute-on2); }
-
-.n-sec-head { max-width: 46ch; }
-.n-sec-head h2 { margin: 12px 0 0; }
-.n-legend { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
-
-/* ============ THE REGISTER — figures ============ */
-.n-figs {
-  margin-top: clamp(34px, 5vh, 54px);
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(178px, 1fr));
-  gap: 1px;
-  background: var(--n-line);
-  border: 1px solid var(--n-line);
+/* One step per screen. Always visible, never hidden behind the motion. */
+.nm-step {
+  min-height: 92svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 56px;
 }
-.n-fig { background: var(--n-paper-2); padding: 24px 22px; }
-.n-sec--sunk .n-fig { background: var(--n-paper); }
-.n-fig-n {
-  font-family: var(--n-display);
-  /* WONK 0 on any large number. A figure must never look playful. */
-  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 0;
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-  font-weight: 600;
-  color: var(--n-green);
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
+.nm-hero {
+  min-height: 100svh;
+  padding-top: var(--nm-nav-clear);
+  gap: clamp(18px, 2.6vh, 28px);
 }
-.n-fig-cap {
-  margin-top: 10px;
-  font-family: var(--n-data);
-  font-size: 0.57rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--n-mute);
-  line-height: 1.5;
-}
-.n-src { margin-top: 26px; max-width: 58ch; font-size: 0.95rem; color: var(--n-ink-2); }
-
-/* ============ THE CODE — three tags, the promise made visible ============
-   Colour never carries the meaning alone. The WORD is always present,
-   because a share of the people reading a land report cannot separate green
-   from rust. Remove the word and the system is broken, not just uglier.  */
-.n-tag {
+.nm-hero .nm-title { max-width: 9ch; }
+.nm-title em { white-space: nowrap; }
+.nm-cue {
   display: inline-flex;
   align-items: center;
-  font-family: var(--n-data);
-  font-size: 0.57rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  padding: 4px 9px;
-  border-radius: 2px;
-  border: 1px solid;
-  white-space: nowrap;
-}
-.n-tag-rec { color: var(--n-green); background: var(--n-green-wash); border-color: rgba(31, 92, 67, 0.34); }
-.n-tag-asm { color: var(--n-brass-on2); background: var(--n-brass-wash); border-color: rgba(143, 106, 28, 0.36); }
-.n-tag-non { color: var(--n-rust);  background: var(--n-rust-wash);  border-color: rgba(155, 63, 50, 0.34); }
-/* The product ships a quiet fourth state for a field nobody looked at yet.
-   It is deliberately colourless: an unchecked row makes no claim at all. */
-.n-tag-nck { color: var(--n-mute); background: transparent; border-color: var(--n-line); }
-
-/* ============ THE DEAL SHEET — the specimen ============ */
-/* The sheet PRINTS onto the page: a clip-path wipe with a green leading
-   edge, 1.15s, no fade and no bounce. That is Nama's specified motion, and
-   the point of it is that the document arrives the way a document arrives.
-
-   FAILS VISIBLE, which is the brand's most-violated rule. The animation only
-   exists on .is-printed, so a JS failure, a blocked script or reduced motion
-   all leave a finished, readable sheet rather than an empty box. */
-.n-sheet-wrap {
-  position: relative;
-  margin-top: clamp(34px, 5vh, 54px);
-  max-width: 720px;
-}
-.n-sheet-wrap.is-printed .n-sheet {
-  animation: n-print 1.15s cubic-bezier(0.22, 0.61, 0.36, 1) both;
-}
-@keyframes n-print {
-  from { clip-path: inset(0 100% 0 0); }
-  to   { clip-path: inset(0 0 0 0); }
-}
-/* the leading edge rides outside the clipped element, so it stays visible */
-.n-sheet-wrap.is-printed::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: var(--n-green);
-  animation: n-edge 1.15s cubic-bezier(0.22, 0.61, 0.36, 1) both;
-}
-@keyframes n-edge {
-  0%   { left: 0;    opacity: 1; }
-  90%  { opacity: 1; }
-  100% { left: 100%; opacity: 0; }
-}
-
-/* ---- the same wipe, scrubbed by the scroll position ----
-   The sheet prints as you scroll it into view instead of firing once on a
-   clock, so the document assembles under your control and reverses if you
-   scroll back up.
-
-   Driven by a custom property rather than an animation-timeline. view()
-   timelines would run this off the main thread and were the first choice,
-   but they could not be verified in the preview environment, and untestable
-   motion is worse than a main-thread repaint on one element.
-
-   --print defaults to 1, so if the class is somehow present without the
-   script having set a value, the sheet is complete rather than clipped. */
-.n-sheet-wrap.is-scrub .n-sheet {
-  clip-path: inset(0 calc((1 - var(--print, 1)) * 100%) 0 0);
-}
-.n-sheet-wrap.is-scrub::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: var(--n-green);
-  left: calc(var(--print, 1) * 100%);
-  /* the edge fades out over the last stretch so it does not park on the
-     right border once the sheet is fully drawn */
-  opacity: clamp(0, calc((1 - var(--print, 1)) * 12), 1);
-}
-
-
-.n-sheet {
-  border: 1px solid var(--n-line);
-  background: var(--n-paper);
-  border-radius: 2px;
-  overflow: hidden;
-}
-.n-sheet-head { padding: 22px 26px; border-bottom: 1px solid var(--n-line); }
-.n-sheet-plot {
-  font-family: var(--n-display);
-  font-variation-settings: "opsz" 96, "SOFT" 10, "WONK" 0;
-  font-size: 1.25rem;
-  font-weight: 500;
-  color: var(--n-ink);
-}
-.n-sheet-ar {
-  display: block;
-  margin-top: 6px;
-  font-family: "Aref Ruqaa", serif;
-  font-size: 1.05rem;
-  color: var(--n-mute);
-  text-align: left;
-}
-.n-sheet-where { margin-top: 12px; font-size: 0.9rem; color: var(--n-mute); }
-
-.n-row {
-  display: grid;
-  grid-template-columns: 1fr auto auto;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 26px;
-  border-bottom: 1px solid var(--n-line);
-}
-.n-row:last-of-type { border-bottom: 0; }
-.n-row-k { font-size: 0.95rem; color: var(--n-ink-2); }
-.n-row-v {
-  font-family: var(--n-data);
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: var(--n-ink);
-  font-variant-numeric: tabular-nums;
-}
-.n-row--asm .n-row-v { color: var(--n-brass); }
-.n-row--nck .n-row-v { color: var(--n-mute); }
-.n-sheet-foot {
-  padding: 14px 26px;
-  border-top: 1px solid var(--n-line);
-  background: var(--n-paper-2);
-  font-family: var(--n-data);
-  font-size: 0.57rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--n-mute-on2);
-}
-
-/* ============ THE COMPANY AND THE PRODUCT ============
-   Two panes, hairline between them. The layout IS the argument: set side by
-   side, a reader gets the distinction without a sentence explaining it. The
-   mark sits on the company pane only, because the mark is the company's. */
-.n-pair {
-  margin-top: clamp(30px, 4vh, 46px);
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1px;
-  background: var(--n-line);
-  border: 1px solid var(--n-line);
-}
-.n-pane { background: var(--n-paper); padding: clamp(22px, 3vw, 30px); }
-.n-pane-top { display: flex; align-items: center; gap: 11px; min-height: 26px; }
-.n-pane-top h3 { font-size: clamp(1.2rem, 2.2vw, 1.5rem); }
-.n-pane-meta {
-  margin-top: 10px;
-  font-family: var(--n-data);
-  font-size: 0.57rem;
-  font-weight: 500;
+  gap: 10px;
+  font-size: var(--step--1);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--n-mute);
+  color: var(--muted);
 }
-:where(.n-pane p) { margin-top: 14px; font-size: 0.99rem; max-width: 44ch; }
-
-/* The closing beat on the product pane. Weight rather than colour: green
-   means "on the record" in this system and rust means "no figure", so
-   borrowing either one to emphasise a sentence would break the code. */
-.n-pane-punch { font-weight: 600; color: var(--n-ink); }
-
-/* ============ THE LIMIT ============
-   One line, and it stays. Nama's whole argument is that it says where a
-   figure stands, so the sentence naming what it will not claim is the pitch
-   rather than a disclaimer. Rust, the same colour the sheet uses for a figure
-   the record will not carry. */
-.n-limit {
-  margin-top: clamp(28px, 4vh, 44px);
-  padding-left: 20px;
-  border-left: 2px solid var(--n-rust);
-  max-width: 58ch;
-  font-size: 0.99rem;
+.nm-cue::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.nm-motto {
+  margin-top: 26px;
+  padding-left: 16px;
+  border-left: 2px solid var(--n-brass);
+  font-family: var(--font-title);
+  font-style: italic;
+  font-size: var(--step-3);
+  color: var(--text);
 }
 
-/* ============ CLOSE ============ */
-.n-close { padding: clamp(56px, 9vh, 104px) 0; }
-.n-close h2 { max-width: 20ch; }
-.n-close p { margin-top: 20px; max-width: 50ch; }
-.n-close .n-hero-actions { margin-top: clamp(28px, 4vh, 40px); }
+.nm-stage {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: var(--nm-stage-pad);
+  height: calc(100svh - var(--nm-stage-pad) * 2);
+  margin-right: var(--nm-stage-pad);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 38%, rgba(46, 122, 90, 0.20), transparent 62%),
+    var(--ink);
+  color: var(--ink-text);
+  container-type: size;
+}
+/* The book itself (its planes, its pages, the strokes drawn on them) is in
+   nama-handbook.css. */
 
-/* Handing the page back. The signature belongs on Hamza's ground, not on
-   Nama's paper, so the strip returns to the site's own colour underneath. */
+/* where the reader is in the method */
+.nm-rail {
+  position: absolute;
+  z-index: 1;
+  left: clamp(18px, 3vw, 34px);
+  bottom: clamp(18px, 3vw, 30px);
+  display: flex;
+  gap: clamp(14px, 2vw, 26px);
+  list-style: none;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+}
+.nm-rail li {
+  padding-top: 9px;
+  border-top: 2px solid rgba(243, 241, 230, 0.16);
+  color: rgba(243, 241, 230, 0.46);
+  transition: color 0.4s ease, border-color 0.4s ease;
+}
+.nm-rail li.is-on { color: var(--ink-text); border-top-color: var(--ink-accent); }
+
+
+
+/* ============ the announcement: the story's last step ============
+   Set in the site's theme, with the cover's red on the two words that are
+   the whole instruction. */
+.nm-launch { min-height: 100svh; }
+.nm-launch-title { max-width: 15ch; }
+.nm-launch-title span { color: var(--nm-red-text); white-space: nowrap; }
+.nm-launch .nm-p b { font-weight: 600; color: var(--text); }
+.nm-launch .nm-actions { margin-top: 28px; }
+.nm-note { margin-top: 16px; font-size: var(--step--1); color: var(--muted); }
+
+
+/* ============================================================
+   THE JOBS — six cards on paper
+   ============================================================ */
+.nm-sec { padding-block: clamp(72px, 11vh, 132px) clamp(40px, 6vh, 72px); }
+.nm-sec--tight { padding-block: 0 clamp(72px, 11vh, 132px); }
+.nm-sec-head .kicker { margin-bottom: 18px; }
+
+.nm-jobs {
+  list-style: none;
+  margin-top: clamp(34px, 5vh, 56px);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+.nm-job {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 26px 26px 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  transition: transform 0.35s var(--ease-pen), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+/* the survey corner from the mark labels each card, and opens on hover */
+.nm-job::before {
+  content: "";
+  position: absolute;
+  top: 27px;
+  left: 26px;
+  width: 11px;
+  height: 11px;
+  border-top: 2px solid var(--n-green);
+  border-left: 2px solid var(--n-green);
+  transition: transform 0.35s var(--ease-pen);
+}
+.nm-job:hover {
+  transform: translateY(-3px);
+  border-color: rgba(31, 92, 67, 0.36);
+  box-shadow: 0 16px 40px rgba(31, 92, 67, 0.1);
+}
+.nm-job:hover::before { transform: translate(-3px, -3px); }
+.nm-job-area {
+  padding-left: 22px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: var(--track-caps);
+  text-transform: uppercase;
+  color: var(--n-green);
+}
+.nm-job h3 {
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: var(--step-3);
+  line-height: 1.2;
+  letter-spacing: var(--track-title);
+  text-wrap: balance;
+}
+.nm-job-yours {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: var(--step-0);
+  color: var(--muted);
+}
+
+/* ============ the first product: one ink plate ============ */
+.nm-proof {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px clamp(24px, 5vw, 64px);
+  padding: clamp(28px, 4vw, 46px);
+  border-radius: var(--radius-card);
+  background: var(--mat);
+  color: var(--ink-text);
+}
+.nm-proof .nm-h { max-width: none; font-size: var(--step-4); }
+.nm-proof .nm-p { margin-top: 10px; color: rgba(243, 241, 230, 0.72); max-width: 46ch; }
+
+/* ============ the close: an ink band, like the site's own outro ============ */
+.nm-close {
+  background: var(--ink);
+  color: var(--ink-text);
+  padding-block: clamp(84px, 13vh, 150px);
+}
+.nm-close .nm-title { color: var(--ink-text); max-width: 12ch; }
+.page--nama .nm-close .nm-title em { color: var(--ink-accent); }
+.nm-close-p {
+  margin-top: 22px;
+  font-family: var(--font-title);
+  font-style: italic;
+  font-size: var(--step-2);
+  line-height: 1.45;
+  max-width: 36ch;
+  color: rgba(243, 241, 230, 0.82);
+}
+.nm-close .nm-actions { margin-top: 34px; }
+
+/* Handing the page back. The signature belongs on Hamza's ground. */
 .n-handback { background: var(--bg); border-top: 1px solid var(--line); }
 
-/* ---------- small screens ----------
-   Every clamp above needs its own floor here. The vw term collapses on a
-   phone and would otherwise serve the DESKTOP minimum to the smallest
-   screen, which is the exact bug the product's own site shipped once. */
-@media (max-width: 600px) {
-  :where(.page--nama) :where(h2) { font-size: 1.72rem; }
-  .n-hero h2 { font-size: 2.1rem; max-width: none; }
-  .n-hero-lede { font-size: 1.02rem; }
-  .n-fig-n { font-size: 1.5rem; }
-  .n-row { grid-template-columns: 1fr auto; row-gap: 8px; padding: 14px 18px; }
-  .n-row-v { grid-column: 2; }
-  .n-row .n-tag { grid-column: 2; justify-self: end; }
-  .n-sheet-head, .n-sheet-foot { padding-inline: 18px; }
-  .n-beat-v { font-size: 1.42rem; }
-  /* stacked, so the divider moves from the left edge to the top edge */
-  .n-beat { padding: 18px 0; }
-  .n-beat + .n-beat { padding-left: 0; border-left: 0; border-top: 1px solid var(--n-line); }
 
-  /* Block padding is clamped against vh, and a tall narrow phone makes every
-     vh term large at once: the hero's bottom padding and the next section's
-     top padding were stacking to ~190px of empty paper between the gap strip
-     and the sheet. Fixed pixels here, since on a phone the viewport height
-     says nothing useful about how much air a section wants. */
-  .n-hero { padding-bottom: 34px; }
-  .n-sec { padding-block: 52px; }
-  .n-close { padding-block: 56px; }
+/* ---------- phones and small tablets ----------
+   The plate rides at the top and the steps pass beneath it. */
+@media (max-width: 860px) {
+  .nm-story {
+    --nm-stage-top: 76px;                 /* clear of the floating nav */
+    --nm-stage-h: 38svh;
+    grid-template-columns: minmax(0, 1fr);
+    /* the plate's resting place is where it sticks, so it never slides
+       down over the first lines of the text below it */
+    padding-top: var(--nm-stage-top);
+  }
+  .nm-stage {
+    grid-column: 1;
+    grid-row: 1;
+    top: var(--nm-stage-top);
+    height: var(--nm-stage-h);
+    margin-inline: var(--nm-stage-pad);
+    z-index: 2;
+    overflow: visible;
+    border-radius: 18px;
+  }
+  /* paper above the plate, so passing text does not show through the gap
+     between it and the nav */
+  .nm-stage::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--nm-stage-pad) * -1);
+    right: calc(var(--nm-stage-pad) * -1);
+    bottom: 100%;
+    height: var(--nm-stage-top);
+    background: var(--bg);
+  }
+  .nm-steps { grid-row: 2; padding-inline: var(--nm-gutter); }
+  .nm-step {
+    min-height: calc(100svh - var(--nm-stage-top) - var(--nm-stage-h));
+    padding-block: 44px;
+    scroll-margin-top: calc(var(--nm-stage-top) + var(--nm-stage-h));
+  }
+  .nm-hero { min-height: 0; padding-top: 34px; }
+  .nm-hero .nm-title { max-width: none; }
+  .nm-rail { left: 14px; bottom: 12px; gap: 12px; font-size: 0.6rem; }
+
+  .nm-launch { min-height: calc(100svh - var(--nm-stage-top) - var(--nm-stage-h)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .n-live-dot { animation: none; }
-  .n-cta:hover { transform: none; }
-  /* the finished sheet, with no wipe and no edge */
-  .n-sheet-wrap.is-printed .n-sheet { animation: none; }
-  .n-sheet-wrap.is-printed::after { display: none; }
-  /* scrub off entirely: finished sheet, no clip, no edge */
-  .n-sheet-wrap.is-scrub .n-sheet { clip-path: none; }
-  .n-sheet-wrap.is-scrub::after { display: none; }
+  .nm-job, .nm-job::before { transition: none; }
+  .nm-job:hover { transform: none; }
 }
-
 
 /* ============================================================
    THE ANNOUNCEMENT ON HOME
@@ -650,9 +573,9 @@
 
 .nama-logo-name {
   font-family: var(--n-display);
-  font-variation-settings: "opsz" 96, "SOFT" 10, "WONK" 0;
   font-size: clamp(1.5rem, 3.4vw, 2.05rem);
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: -0.03em;
   color: var(--n-ink);
   line-height: 1;
 }

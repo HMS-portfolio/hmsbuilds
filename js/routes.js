@@ -39,7 +39,7 @@ var SITE_ROUTES = {
     page: "page-work",
     path: "/projects",
     title: "Projects · Hamza AlSalamat",
-    desc: "Things I built start to finish: Nama Solutions and its pilot product Nama Site Intelligence, now live in Madinah, an electric car with MIT's Global Teaching Labs, Paperly, a self-learning outreach agent, printed parts designed in CAD, and this site.",
+    desc: "Things I built start to finish: Nama Solutions and its first product, Nama Site Intelligence, an electric car with MIT's Global Teaching Labs, Paperly, a self-learning outreach agent, printed parts designed in CAD, and this site.",
     breadcrumb: "Projects",
   },
   nama: {
@@ -47,13 +47,14 @@ var SITE_ROUTES = {
     path: "/nama",
     title: "Nama Solutions · Hamza AlSalamat",
     /* The only route carrying its own share card. Every other view shares the
-       site card, which introduces the person; this one is an announcement
-       about a company, so it ships Nama's own artwork instead. The filename
-       carries a date because platforms cache share cards by URL, and a new
-       path is the only bust that does not need their debuggers. */
-    desc: "Site Intelligence is running in Madinah. The company I founded and build: data systems and AI architecture, and a land report where every figure names the record it came from.",
-    ogImage: "/assets/nama/og-2026-08.png",
-    ogImageAlt: "Nama Solutions share card: the mark and wordmark above the line \u201cTen plots in the time one took.\u201d",
+       site card, which introduces the person; this one is about a company, so
+       it ships Nama's own artwork instead: the firm's current card, as served
+       by nama.hmsbuilds.com. The filename carries a date because platforms
+       cache share cards by URL, and a new path is the only bust that does not
+       need their debuggers. */
+    desc: "The AI consultancy and development firm I founded. We design, build and run business-critical solutions, so a team\u2019s best people can do the work only they can do.",
+    ogImage: "/assets/nama/og-2026-12.png",
+    ogImageAlt: "Nama Solutions: do more with the team you have.",
     breadcrumb: "Nama",
   },
   certs: {
